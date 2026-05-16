@@ -1,11 +1,11 @@
 import requests
 import os
 
-WEBHOOK_URL = os.environ["GW2_DIS_KEY"]
+WEBHOOK_URL = os.getenv["GW2_DIS_KEY"]
 
 if not WEBHOOK_URL:
     raise ValueError("Webhook missing!")
-# Steam App ID
+# Steam App IDs for the expansions/games
 EXPANSIONS = {
     "Secrets of the Obscure": "2450010",
     "End of Dragons": "2008610",
@@ -14,7 +14,7 @@ EXPANSIONS = {
 }
 
 def send_discord_notification(message):
-    
+    # Sends the message to Discord server
     requests.post(
         WEBHOOK_URL,
         json={"content": message}
@@ -23,17 +23,17 @@ def check_prices():
     discounts = []
     
     for name, app_id in EXPANSIONS.items():
-        
+        # Hits the Steam API for this specific expansion
         url = f"https://store.steampowered.com/api/appdetails?appids={app_id}"
         response = requests.get(url,timeout=20).json()
         
-        
+        # Checks if API request was succesful
         if response[str(app_id)]['success']:
             price_info = response[str(app_id)]['data']['price_overview']
             discount_percent = price_info['discount_percent']
             current_price = price_info['final_formatted']
             
-            
+            # If the discount is greater than 0, it's on sale
             if discount_percent > 0:
                 discounts.append((name, discount_percent, current_price))
                 
@@ -52,7 +52,7 @@ def main():
         print("Discount detected -> Discord notification sent!")
     else:
         print("No discounts currently. Full price.")
-        message = "\n\nnotification works"
+        message = "\n\nNotification works"
     
     send_discord_notification(message)
 
