@@ -1,7 +1,7 @@
 import requests
 import os
 
-WEBHOOK_URL = os.getenv["GW2_DIS_KEY"]
+WEBHOOK_URL = os.environ["GW2_DIS_KEY"]
 
 if not WEBHOOK_URL:
     raise ValueError("Webhook missing!")
