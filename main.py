@@ -52,7 +52,6 @@ def main():
         print("Discount detected -> Discord notification sent!")
     else:
         print("No discounts currently. Full price.")
-        message = "\n\nNotification works"
     
     send_discord_notification(message)
 
